@@ -1,0 +1,30 @@
+#Получение результатов поиска ЦИКЛ
+vector_search = vector_search() -> список структур
+graph_search = graph_search() -> список структур
+
+#Адаптеры (единый вид)
+vector_chunks = adapt_vector(vector_results)
+graph_chunks = adapt_graph(graph_results)
+
+#Объединение результатов с 3 значением комбинации gs и vs
+res = merge(vector_chunks, graph_chunks) -> список структур
+
+#Постобработка
+res = Дедупликация(res) -> ЦИКЛ список структур
+res = фильтр(res, нижний порог vs, нижний порог gs, порог гарантированного прохождения vs, порог гарантированного прохождения gs) ЦИКЛ -> список структур
+res = sort(res) -> список структур #по combine gs vs
+
+#Ограничение контекста по релевантности
+res = select_until_token_limit(res, token_limit) -> список структур
+
+#Формирование контекста
+contex = "[Document 1] Source: ...
+
+Text:
+..."
+
+
+#Формирование промта
+В заготовленный промт вставляется context
+
+sk-beb0645699024d40abc08597b1ddb64d
